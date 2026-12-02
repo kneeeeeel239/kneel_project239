@@ -27,7 +27,8 @@ public class Main extends JFrame {
     int centerY = towerY + towerH / 2;
     private int towerRange = 350;
     private int hp1 = 100, hp2 = 100;
-    private int towerCooldown = 0;
+    private int towerCooldown1 = 0;
+    private int towerCooldown2 = 0;
     int tCenterX = towerX + towerW / 2;
     int tCenterY = towerY + towerH / 2;
     public Main() {
@@ -42,8 +43,7 @@ public class Main extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         JPanel panel = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
+            public void paintComponent(Graphics g) {
                 super.paintComponent(g);
                     g.drawImage(pers1, x1, y1, persWidth1, persHeight1, this);
                     g.drawImage(pers2, x2, y2, persWidth2, persHeight2, this);
@@ -54,7 +54,6 @@ public class Main extends JFrame {
 
 
         panel.addKeyListener(new KeyAdapter() {
-            @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_A) {
                     left1 = true;
@@ -81,7 +80,6 @@ public class Main extends JFrame {
                     down2 = true;
                 }
             }
-            @Override
             public void keyReleased(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_A) {
                     left1 = false;
@@ -125,14 +123,15 @@ public class Main extends JFrame {
                 if (down2) y2 += speed;
                 if (left2) x2 -= speed;
                 if (right2) x2 += speed;
-                if (towerCooldown > 0) towerCooldown--;
-                if((dist1 <= towerRange)&&(towerCooldown == 0)){
+                if (towerCooldown1 > 0) towerCooldown1--;
+            if (towerCooldown2 > 0) towerCooldown2--;
+                if((dist1 <= towerRange)&&(towerCooldown1 == 0)){
                     hp1 -= 2;
-                    towerCooldown = 66;
+                    towerCooldown1 = 66;
                 }
-                if((dist2 <= towerRange)&&(towerCooldown == 0)){
+                if((dist2 <= towerRange)&&(towerCooldown2 == 0)){
                 hp2 -= 2;
-                towerCooldown = 66;
+                towerCooldown2 = 66;
                 }
                 System.out.println(hp1 + " " +hp2);
                 panel.repaint();
